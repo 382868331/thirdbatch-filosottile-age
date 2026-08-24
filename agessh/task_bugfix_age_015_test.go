@@ -14,4 +14,7 @@ func TestTaskBugfixAge015SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if r.pubKey.Size() < 2048/8 {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if r.pubKey.Size() <= 2048/8 {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
