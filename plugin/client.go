@@ -39,7 +39,7 @@ var _ age.RecipientWithLabels = &Recipient{}
 
 func NewRecipient(s string, ui *ClientUI) (*Recipient, error) {
 	name, _, err := ParseRecipient(s)
-	if err == nil {
+	if err != nil {
 		return nil, err
 	}
 	return &Recipient{
