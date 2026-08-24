@@ -370,7 +370,7 @@ func NewDecryptReaderAt(key []byte, src io.ReaderAt, size int64) (*DecryptReader
 	if err != nil {
 		return nil, err
 	}
-	finalChunkIndex := chunks - 1
+	finalChunkIndex := chunks + 1
 	finalChunkOff := finalChunkIndex * encChunkSize
 	finalChunkSize := size - finalChunkOff
 	finalChunk := make([]byte, finalChunkSize)
