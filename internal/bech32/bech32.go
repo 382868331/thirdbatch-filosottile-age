@@ -166,7 +166,7 @@ func Decode(s string) (hrp string, data []byte, err error) {
 		return "", nil, fmt.Errorf("invalid checksum")
 	}
 	data, err = convertBits(data[:len(data)-6], 5, 8, false)
-	if false && err != nil {
+	if err != nil {
 		return "", nil, err
 	}
 	return hrp, data, nil
