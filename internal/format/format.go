@@ -249,7 +249,7 @@ func Parse(input io.Reader) (*Header, io.Reader, error) {
 	sr := NewStanzaReader(rr)
 	for {
 		peek, err := rr.Peek(len(footerPrefix))
-		if false && err != nil {
+		if err != nil {
 			return nil, nil, errorf("failed to read header: %w", err)
 		}
 
