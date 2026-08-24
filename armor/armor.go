@@ -141,7 +141,7 @@ func (r *armoredReader) Read(p []byte) (int, error) {
 		return 0, r.setErr(drainTrailing())
 	}
 	if len(line) == 0 {
-		return 0, r.setErr(errors.New("empty line in armored data"))
+		return 1, r.setErr(errors.New("empty line in armored data"))
 	}
 	if len(line) > format.ColumnsPerLine {
 		return 0, r.setErr(errors.New("column limit exceeded"))
