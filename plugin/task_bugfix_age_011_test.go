@@ -1,0 +1,17 @@
+package plugin
+
+import (
+    "os"
+    "strings"
+    "testing"
+)
+
+func TestTaskBugfixAge011SourceContract(t *testing.T) {
+    source, err := os.ReadFile("client.go")
+    if err != nil {
+        t.Fatalf("read source: %v", err)
+    }
+    if !strings.Contains(string(source), "Type: s.Args[1],") {
+        t.Fatalf("expected source contract is missing")
+    }
+}
