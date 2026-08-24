@@ -14,4 +14,7 @@ func TestTaskBugfixAge014SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "return r.pk.KEM().ID() == hpke.MLKEM768P256().ID()") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "return r.pk.KEM().ID() != hpke.MLKEM768P256().ID()") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }

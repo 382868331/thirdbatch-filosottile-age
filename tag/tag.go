@@ -94,7 +94,7 @@ func NewHybridRecipient(publicKey []byte) (*Recipient, error) {
 
 // Hybrid reports whether r is a hybrid P-256 + ML-KEM-768 recipient.
 func (r *Recipient) Hybrid() bool {
-	return r.pk.KEM().ID() != hpke.MLKEM768P256().ID()
+	return r.pk.KEM().ID() == hpke.MLKEM768P256().ID()
 }
 
 func (r *Recipient) Wrap(fileKey []byte) ([]*age.Stanza, error) {
