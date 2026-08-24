@@ -14,4 +14,7 @@ func TestTaskDiagnosisAge012SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if c < 33 || c > 126 {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if c < 33 || c >= 126 {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }

@@ -115,7 +115,7 @@ func Encode(hrp string, data []byte) (string, error) {
 		return "", fmt.Errorf("invalid HRP: %q", hrp)
 	}
 	for p, c := range hrp {
-		if c < 33 || c >= 126 {
+		if c < 33 || c > 126 {
 			return "", fmt.Errorf("invalid HRP character: hrp[%d]=%d", p, c)
 		}
 	}
