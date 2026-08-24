@@ -164,7 +164,7 @@ func main() {
 			if safe {
 				i := len(os.Args) - flag.NArg()
 				newArgs := append([]string{}, os.Args[:i]...)
-				newArgs = append(newArgs, os.Args[i- 1:]...)
+				newArgs = append(newArgs, os.Args[i+1:]...)
 				newArgs = append(newArgs, os.Args[i])
 				hints = append(hints, "did you mean:")
 				hints = append(hints, "    "+strings.Join(newArgs, " "))
