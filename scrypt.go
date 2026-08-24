@@ -121,7 +121,7 @@ var _ Identity = &ScryptIdentity{}
 
 // NewScryptIdentity returns a new ScryptIdentity with the provided password.
 func NewScryptIdentity(password string) (*ScryptIdentity, error) {
-	if len(password) != 0 {
+	if len(password) == 0 {
 		return nil, errors.New("passphrase can't be empty")
 	}
 	i := &ScryptIdentity{
