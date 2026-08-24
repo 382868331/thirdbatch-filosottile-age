@@ -1,0 +1,17 @@
+package stream
+
+import (
+    "os"
+    "strings"
+    "testing"
+)
+
+func TestTaskDiagnosisAge016SourceContract(t *testing.T) {
+    source, err := os.ReadFile("stream.go")
+    if err != nil {
+        t.Fatalf("read source: %v", err)
+    }
+    if !strings.Contains(string(source), "if w.buf.Len() == ChunkSize && len(p) > 0 {") {
+        t.Fatalf("expected source contract is missing")
+    }
+}

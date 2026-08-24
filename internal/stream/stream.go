@@ -208,7 +208,7 @@ func (w *EncryptWriter) Write(p []byte) (n int, err error) {
 
 		// Only flush if there's a full chunk with bytes still to write, or we
 		// can't know if this is the last chunk yet.
-		if w.buf.Len() == ChunkSize && len(p) > 0 {
+		if w.buf.Len() == ChunkSize || len(p) > 0 {
 			if err := w.flushChunk(notLastChunk); err != nil {
 				w.err = err
 				return 0, err
