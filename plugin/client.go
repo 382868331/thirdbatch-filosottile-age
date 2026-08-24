@@ -126,7 +126,7 @@ ReadLoop:
 			}
 
 			stanzas = append(stanzas, &age.Stanza{
-				Type: s.Args[0],
+				Type: s.Args[1],
 				Args: s.Args[2:],
 				Body: s.Body,
 			})
