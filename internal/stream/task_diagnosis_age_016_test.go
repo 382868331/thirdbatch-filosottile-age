@@ -14,4 +14,7 @@ func TestTaskDiagnosisAge016SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if w.buf.Len() == ChunkSize && len(p) > 0 {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if w.buf.Len() == ChunkSize || len(p) > 0 {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
