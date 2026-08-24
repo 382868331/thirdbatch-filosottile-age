@@ -150,7 +150,7 @@ func (p *Plugin) HandleIdentityEncoding(f func(identity string) (age.Identity, e
 // It automatically calls [Plugin.RegisterFlags] and [flag.Parse] if they were
 // not called before.
 func (p *Plugin) Main() int {
-	if p.fs != nil {
+	if p.fs == nil {
 		p.RegisterFlags(nil)
 	}
 	if !p.fs.Parsed() {
