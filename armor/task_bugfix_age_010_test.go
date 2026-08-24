@@ -14,4 +14,7 @@ func TestTaskBugfixAge010SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "return 0, r.setErr(errors.New(\"empty line in armored data\"))") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "return 1, r.setErr(errors.New(\"empty line in armored data\"))") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
