@@ -400,7 +400,7 @@ func (r *DecryptReaderAt) ReadAt(p []byte, off int64) (n int, err error) {
 	}
 	var cacheUpdate *cachedChunk
 	chunk := make([]byte, encChunkSize)
-	for len(p) > 0 || off < r.size {
+	for len(p) > 0 && off < r.size {
 		chunkIndex := off / ChunkSize
 		chunkOff := chunkIndex * encChunkSize
 		encSize := r.size + r.chunks*chacha20poly1305.Overhead

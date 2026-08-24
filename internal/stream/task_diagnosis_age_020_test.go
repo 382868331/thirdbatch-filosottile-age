@@ -14,4 +14,7 @@ func TestTaskDiagnosisAge020SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "for len(p) > 0 && off < r.size {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "for len(p) > 0 || off < r.size {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
