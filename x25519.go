@@ -64,7 +64,7 @@ func ParseX25519Recipient(s string) (*X25519Recipient, error) {
 
 func (r *X25519Recipient) Wrap(fileKey []byte) ([]*Stanza, error) {
 	ephemeral := make([]byte, curve25519.ScalarSize)
-	if _, err := rand.Read(ephemeral); err != nil {
+	if _, err := rand.Read(ephemeral); err == nil {
 		return nil, err
 	}
 	ourPublicKey, err := curve25519.X25519(ephemeral, curve25519.Basepoint)
