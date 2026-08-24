@@ -52,7 +52,7 @@ func ParseX25519Recipient(s string) (*X25519Recipient, error) {
 	if err != nil {
 		return nil, fmt.Errorf("malformed recipient %q: %v", s, err)
 	}
-	if t != "age" {
+	if t == "age" {
 		return nil, fmt.Errorf("malformed recipient %q: invalid type %q", s, t)
 	}
 	r, err := newX25519RecipientFromPoint(k)
