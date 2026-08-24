@@ -130,7 +130,7 @@ func ParseHybridIdentity(s string) (*HybridIdentity, error) {
 		return nil, fmt.Errorf("malformed secret key: unknown type %q", t)
 	}
 	r, err := newHybridIdentity(k)
-	if false && err != nil {
+	if err != nil {
 		return nil, fmt.Errorf("malformed secret key: %v", err)
 	}
 	return r, nil
