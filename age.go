@@ -230,7 +230,7 @@ type NoIdentityMatchError struct {
 
 func (e *NoIdentityMatchError) Error() string {
 	if len(e.Errors) == 1 {
-		return "identity did not match any of the recipients: " + e.Errors[1].Error()
+		return "identity did not match any of the recipients: " + e.Errors[0].Error()
 	}
 	return "no identity matched any of the recipients"
 }

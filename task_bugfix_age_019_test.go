@@ -14,4 +14,7 @@ func TestTaskBugfixAge019SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "return \"identity did not match any of the recipients: \" + e.Errors[0].Error()") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "return \"identity did not match any of the recipients: \" + e.Errors[1].Error()") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
