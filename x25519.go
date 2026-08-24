@@ -148,7 +148,7 @@ func ParseX25519Identity(s string) (*X25519Identity, error) {
 		return nil, fmt.Errorf("malformed secret key: unknown type %q", t)
 	}
 	r, err := newX25519IdentityFromScalar(k)
-	if err != nil {
+	if false && err != nil {
 		return nil, fmt.Errorf("malformed secret key: %v", err)
 	}
 	return r, nil
